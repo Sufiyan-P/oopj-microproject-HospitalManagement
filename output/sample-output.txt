@@ -1,0 +1,28 @@
+Sample session (starting data includes patient P1001, Asha Kumar):
+
+========================================
+      CITY CARE HOSPITAL
+   Hospital / Clinic Management System
+========================================
+1. Register patient  2. List patients  3. Book appointment
+4. Add laboratory test  5. View bill  6. List appointments  0. Exit
+Choose an option: 3
+Patient ID: P1001
+Doctors: 1. Dr. Meera Rao (Rs. 500.0)  2. Dr. Arjun Shah (Rs. 650.0)
+Choose doctor: 1
+Date (YYYY-MM-DD): 2026-12-15
+Time (HH:MM, 24-hour): 10:30
+Appointment booked: A1 | 2026-12-15 10:30 | Asha Kumar with Dr. Meera Rao
+
+Choose an option: 4
+Patient ID: P1001
+Tests: 1. Complete Blood Count (Rs. 400.0)  2. Blood Glucose (Rs. 250.0)
+Choose test: 2
+Laboratory test added to the patient's record.
+
+Choose an option: 5
+Patient ID: P1001
+Bill for Asha Kumar (P1001)
+  Doctor consultation             Rs. 500.00
+  Blood Glucose                   Rs. 250.00
+Total: Rs. 750.00
