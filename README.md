@@ -11,7 +11,7 @@
 |---|---|---|
 | MohammedSufiyan Y Patel | 2BL25CS061 | Sufiyan-P |
 
-Course code is not included in the assignment screenshot provided; add it if required by your instructor.
+
 
 ## Problem statement
 
