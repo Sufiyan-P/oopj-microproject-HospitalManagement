@@ -135,6 +135,3 @@ Total: Rs. 750.00
 
 The full micro-project report is in [`report/Hospital_Clinic_Management_Report.pdf`](report/Hospital_Clinic_Management_Report.pdf).
 
-## AI Assistance
-
-Anthropic Claude was used for an initial Java draft, and OpenAI ChatGPT/Codex was used to refine the implementation and draft the report. The student compiled and ran the reported sample flows and is responsible for understanding and explaining the submitted work.
