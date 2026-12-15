@@ -1,85 +1,140 @@
-# Hospital / Clinic Management — OOP with Java
+# Hospital / Clinic Management System
 
-**Assigned statement:** 69 — Hospital / Clinic Management  
-**Difficulty:** Advanced  
-**Course:** 1BCS302  
-**Team:** Individual submission (one student)
+**OOP with Java (1BCS302) · Micro-Project · Problem 69 (Advanced)**
 
-## Team details
+A menu-driven, console-based Java application that lets hospital staff register patients, book doctor consultations, add laboratory tests, view appointments and calculate patient bills. It demonstrates **abstract classes, interfaces, exceptions and composition**.
 
-| Student | USN | GitHub username |
-|---|---|---|
-| MohammedSufiyan Y Patel | 2BL25CS061 | Sufiyan-P |
+## Student Details
 
+| | |
+|---|---|
+| **Name** | Mohammed Sufiyan Y Patel |
+| **USN** | 2BL25CS061 |
+| **Roll No.** | 57 |
+| **Class / Section** | 3rd Semester, Section A |
+| **Batch** | A2 |
+| **Course Instructor** | Prof. Pratap Solapur |
+| **Department** | Computer Science and Engineering |
+| **College** | B.L.D.E.A's V. P. Dr. P. G. Halakatti College of Engineering and Technology, Vijayapur |
+| **Academic Year** | 2026-2027 |
 
+## Features
 
-## Problem statement
+- Register patients with ID, name, age and contact number (duplicate IDs are rejected).
+- Book a consultation with a doctor for a given date and time; the same doctor cannot be booked twice for the same slot.
+- Add laboratory tests to a patient's medical record.
+- View an itemised bill with the total for any patient.
+- List all registered patients and all appointments.
+- Invalid input (unknown patient, bad date, wrong menu choice) shows a clear message and returns to the menu.
 
-Create a console-based hospital and clinic management program. Staff can register patients, book doctor appointments, record laboratory tests, view a patient's service bill, and list appointments. The program demonstrates abstract classes, interfaces, exceptions, and composition through a small, understandable object-oriented design.
-
-## Objectives
-
-- Store patient and appointment information in clear domain classes.
-- Use an abstract service class and an interface for different billable services.
-- Use composition to connect a hospital to patient records and appointments.
-- Prevent invalid registrations, duplicate appointments, and unknown patient lookups with exceptions.
-- Provide a menu-driven console interface and readable bill totals.
-
-## OOP concepts and where they appear
+## OOP Concepts Used
 
 | Concept | Where it appears |
 |---|---|
-| Interface | `MedicalService.java` defines the common service name and charge operations. `HospitalService` implements it. |
-| Abstract class | `HospitalService.java` shares service code, name, and base charge; subclasses provide their charge calculation. |
-| Inheritance and overriding | `Consultation.java` and `LaboratoryTest.java` extend `HospitalService` and override `getCharge()` and `getServiceType()`. |
-| Polymorphism | `MedicalRecord.java` stores both kinds of service as `MedicalService` values and totals their charges. |
-| Composition | `Hospital.java` owns patient, appointment, and medical record collections. `MedicalRecord.java` contains the services for one patient. `Appointment.java` joins a patient and consultation. |
-| Encapsulation | Domain classes keep fields private and expose getters. |
-| Exceptions | `HospitalException.java` represents expected hospital-operation errors; `Hospital.java` uses it for duplicate registration, missing patients, and conflicting appointments. `Main.java` catches and explains errors. |
+| Abstract class | `HospitalService` holds the shared code, name and base charge; subclasses define their own charge and type |
+| Interface | `MedicalService` defines `getServiceName()` and `getCharge()` for every billable service |
+| Exceptions | `HospitalException` reports duplicate patients, missing patients and clashing appointment slots; `Main` catches errors and returns to the menu |
+| Composition | `Hospital` contains patients, appointments and records; `MedicalRecord` contains services; `Appointment` joins a `Patient` and a `Consultation` |
+| Inheritance and polymorphism | `Consultation` and `LaboratoryTest` extend `HospitalService` and override `getCharge()` and `getServiceType()` |
+| Encapsulation | Private final fields with validation in constructors |
 
-## Main classes
+## Project Structure
 
-- `Main` — menu and console input.
-- `Hospital` — patient registration, appointment booking, and medical-record lookup.
-- `Patient` — patient details.
-- `Appointment` — scheduled doctor visit.
-- `MedicalRecord` — services and bill total for a patient.
-- `MedicalService`, `HospitalService`, `Consultation`, `LaboratoryTest` — billable services and their OOP hierarchy.
-- `HospitalException` — checked exception for invalid operations.
+```
+oopj-microproject-HospitalManagement/
+├── README.md
+├── src/        Java source files
+├── output/     Console output of the sample runs
+└── report/     Hospital_Clinic_Management_Report.pdf
+```
 
-## Requirements
+### Source files (`src/`)
 
-- Java JDK 8 or later.
-- A terminal such as PowerShell or Command Prompt.
+| File | Purpose |
+|---|---|
+| `MedicalService.java` | Interface for billable services |
+| `HospitalService.java` | Abstract base class implementing `MedicalService` |
+| `Consultation.java` | Doctor consultation, charged at its base rate |
+| `LaboratoryTest.java` | Laboratory test, base charge plus a Rs. 50 processing fee |
+| `HospitalException.java` | Checked exception for invalid hospital operations |
+| `Patient.java` | Patient details |
+| `Appointment.java` | Links a patient, a consultation, a date and a time |
+| `MedicalRecord.java` | A patient's list of services and their total charges |
+| `Hospital.java` | Registration, booking, lookup and record updates |
+| `Main.java` | Menu and console input/output |
 
-## Compile and run
+## How to Compile and Run
 
-In Windows PowerShell, first make sure the terminal is at the repository root (the folder containing `src`, `output`, `report`, and `README.md`). Compile and run with:
+Requires **JDK 8 or later**. Run these from the repository root.
 
-```text
+**Windows PowerShell**
+
+```powershell
 $javaFiles = Get-ChildItem .\src -Filter *.java
 javac $javaFiles.FullName
 java -cp .\src Main
 ```
 
-The `Get-ChildItem` command passes each Java source file to the compiler explicitly, which avoids PowerShell wildcard handling problems. These commands work when `javac` and `java` are available on PATH. Generated `.class` files are excluded by `.gitignore`.
+**Linux / macOS**
 
-## Using the program
+```bash
+javac src/*.java
+java -cp src Main
+```
 
-The program starts with a sample patient `P1001` (Asha Kumar). Use the menu to register another patient, book an appointment, add a test, view a bill, or list appointments. Dates use `YYYY-MM-DD`; times use 24-hour `HH:MM` format. The data is held in memory and resets when the program exits.
+## Menu
 
-## Sample data and output
+```
+1. Register patient   2. List patients   3. Book appointment
+4. Add laboratory test   5. View bill   6. List appointments   0. Exit
+```
 
-Two doctors and two laboratory tests are available in `Main.java`. Laboratory tests include a sample-processing fee of Rs. 50. See [`output/sample-output.txt`](output/sample-output.txt) for a representative session.
+## Built-in Sample Data
 
-## Repository submission checklist
+| Item | Details |
+|---|---|
+| Patient | `P1001` Asha Kumar, age 28 |
+| Doctors | 1. Dr. Meera Rao (Rs. 500), 2. Dr. Arjun Shah (Rs. 650) |
+| Laboratory tests | 1. Complete Blood Count (Rs. 350 + Rs. 50 fee = Rs. 400), 2. Blood Glucose (Rs. 200 + Rs. 50 fee = Rs. 250) |
 
-- Keep Java sources in `src/`, console output in `output/`, and the final report PDF in `report/`.
-- Create a **public** repository named `oopj-microproject-<teamnumber>`.
-- Add the teammate and instructor as collaborators as specified by the assignment.
-- Make several meaningful commits from your own GitHub account; do not upload everything in one final commit.
-- Submit the repository URL on the course portal before the deadline.
+## Sample Session
 
-## Possible extension
+```
+Choose an option: 3
+Patient ID: P1001
+Doctors: 1. Dr. Meera Rao (Rs. 500.0)   2. Dr. Arjun Shah (Rs. 650.0)
+Choose doctor: 1
+Date (YYYY-MM-DD): 2026-12-15
+Time (HH:MM, 24-hour): 10:30
+Appointment booked: A1 | 2026-12-15 10:30 | Asha Kumar with Dr. Meera Rao
 
-Persist patient and appointment data to a file or database so records remain available after restarting the program.
+Choose an option: 4
+Patient ID: P1001
+Tests: 1. Complete Blood Count (Rs. 400.0)   2. Blood Glucose (Rs. 250.0)
+Choose test: 2
+Laboratory test added to the patient's record.
+
+Choose an option: 5
+Patient ID: P1001
+
+Bill for Asha Kumar (P1001)
+  Doctor consultation            Rs. 500.00
+  Blood Glucose                  Rs. 250.00
+Total: Rs. 750.00
+```
+
+## Test Cases
+
+| No. | Input / Condition | Expected | Result |
+|---|---|---|---|
+| 1 | Book consultation for P1001, add Blood Glucose test, view bill | Appointment booked, total Rs. 750.00 | Passed |
+| 2 | View bill for unknown patient ID `P9999` | "No patient found with ID P9999." and the menu continues | Passed |
+| 3 | Book appointment with invalid date text `bad-date` | Date error shown and the program returns to the menu | Passed |
+
+## Report
+
+The full micro-project report is in [`report/Hospital_Clinic_Management_Report.pdf`](report/Hospital_Clinic_Management_Report.pdf).
+
+## AI Assistance
+
+Anthropic Claude was used for an initial Java draft, and OpenAI ChatGPT/Codex was used to refine the implementation and draft the report. The student compiled and ran the reported sample flows and is responsible for understanding and explaining the submitted work.
